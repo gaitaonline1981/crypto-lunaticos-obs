@@ -1,0 +1,9 @@
+{
+  "id": "crypto-lunaticos-obs",
+  "name": "Crypto Lunaticos Stream Suite",
+  "version": "0.1.0-native-foundation",
+  "author": "Crypto Lunaticos",
+  "description": "Native OBS plugin foundation with a dock and local bridge contract for the companion app.",
+  "obsMinimumVersion": "30.0.0",
+  "status": "source scaffold only; no compiled binary is shipped"
+}

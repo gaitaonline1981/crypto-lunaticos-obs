@@ -1,0 +1,29 @@
+# Build
+build/
+cmake-build-*/
+*.obj
+*.exp
+*.lib
+*.dll
+*.pdb
+*.ilk
+
+# IDE
+*.user
+*.suo
+*.opensdf
+*.sdf
+*.vcxproj.user
+*.vcxproj.filters
+.vs/
+.idea/
+*.swp
+*.swo
+
+# SDK (downloaded, not committed)
+.obs-sdk/
+
+# OS
+.DS_Store
+Thumbs.db
+*.log

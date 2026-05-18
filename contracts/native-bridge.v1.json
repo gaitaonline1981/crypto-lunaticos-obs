@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crypto-lunaticos.local/contracts/native-bridge.v1.json",
+  "title": "Crypto Lunaticos Native OBS Bridge Contract",
+  "type": "object",
+  "required": ["version", "transport", "commands", "events", "security"],
+  "properties": {
+    "version": {
+      "const": "1.0.0"
+    },
+    "transport": {
+      "type": "object",
+      "required": ["httpBaseUrl", "webSocketUrl", "healthPath"],
+      "properties": {
+        "httpBaseUrl": { "const": "http://127.0.0.1:5173/api/native" },
+        "webSocketUrl": { "const": "ws://127.0.0.1:5173/api/native/events" },
+        "healthPath": { "const": "/health" }
+      }
+    },
+    "security": {
+      "type": "object",
+      "required": ["defaultHosts", "authorization", "secretHandling"],
+      "properties": {
+        "defaultHosts": {
+          "type": "array",
+          "items": { "enum": ["127.0.0.1", "localhost", "::1"] }
+        },
+        "authorization": { "const": "Bearer token in Authorization header" },
+        "secretHandling": { "const": "No passwords, platform credentials, wallets, seeds, cookies, or tokens are written to repository files or logs." }
+      }
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "description"],
+        "properties": {
+          "type": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "description"],
+        "properties": {
+          "type": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  },
+  "version": "1.0.0",
+  "transport": {
+    "httpBaseUrl": "http://127.0.0.1:5173/api/native",
+    "webSocketUrl": "ws://127.0.0.1:5173/api/native/events",
+    "healthPath": "/health"
+  },
+  "security": {
+    "defaultHosts": ["127.0.0.1", "localhost", "::1"],
+    "authorization": "Bearer token in Authorization header",
+    "secretHandling": "No passwords, platform credentials, wallets, seeds, cookies, or tokens are written to repository files or logs."
+  },
+  "commands": [
+    { "type": "app.getStatus", "description": "Return companion app status and bridge capabilities." },
+    { "type": "overlay.preview", "description": "Return a Browser Source overlay URL for the supplied overlay config." },
+    { "type": "overlay.update", "description": "Update the active overlay config in the companion app." },
+    { "type": "obs.listScenes", "description": "List OBS scenes through the companion obs-websocket service." },
+    { "type": "obs.setCurrentScene", "description": "Change the active OBS scene by name." },
+    { "type": "soundboard.play", "description": "Play a local sound cue by id." },
+    { "type": "soundboard.stopAll", "description": "Stop all currently playing cues." }
+  ],
+  "events": [
+    { "type": "app.ready", "description": "The companion bridge is ready for native clients." },
+    { "type": "app.bridgeDisconnected", "description": "The native bridge connection was closed or lost." },
+    { "type": "obs.connected", "description": "The companion app connected to OBS WebSocket." },
+    { "type": "obs.disconnected", "description": "The companion app disconnected from OBS WebSocket." },
+    { "type": "obs.sceneChanged", "description": "The current OBS scene changed." },
+    { "type": "overlay.updated", "description": "Overlay configuration changed." },
+    { "type": "soundboard.played", "description": "A sound cue started." },
+    { "type": "soundboard.stopped", "description": "A sound cue stopped." },
+    { "type": "error", "description": "A command or bridge operation failed." }
+  ]
+}
